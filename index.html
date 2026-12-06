@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes">
+  <title>문서 보기</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #2b2b2b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 0;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    #loading {
+      color: #fff;
+      margin-top: 40px;
+      font-size: 15px;
+    }
+    #pdf-container {
+      width: 100%;
+      max-width: 800px; /* PC에서 너무 커지지 않게 제한 */
+      display: flex;
+      flex-direction: column;
+      gap: 10px; /* 페이지 사이 간격 */
+      padding: 0 8px;
+    }
+    canvas {
+      width: 100%;
+      height: auto;
+      background-color: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading">문서를 불러오는 중입니다...</div>
+  <div id="pdf-container"></div>
+
+  <script>
+    // 1. 여기에 본인 PDF 파일명을 입력하세요 (영문/숫자 권장)
+    const pdfUrl = 'guide.pdf';
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    const container = document.getElementById('pdf-container');
+    const loading = document.getElementById('loading');
+
+    async function renderPDF() {
+      try {
+        const pdf = await pdfjsLib.getDocument(pdfUrl).promise;
+        loading.style.display = 'none';
+
+        // 모바일 고해상도(레티나) 화면에서도 글씨가 선명하게 보이도록 배율 적용
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          const unscaledViewport = page.getViewport({ scale: 1 });
+          
+          // 화면 너비에 맞춰 스케일 자동 계산
+          const containerWidth = container.clientWidth - 16;
+          const scale = (containerWidth / unscaledViewport.width) * dpr;
+          const viewport = page.getViewport({ scale: scale });
+
+          const canvas = document.createElement('canvas');
+          const context = canvas.getContext('2d');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+
+          container.appendChild(canvas);
+
+          await page.render({
+            canvasContext: context,
+            viewport: viewport
+          }).promise;
+        }
+      } catch (error) {
+        loading.textContent = 'PDF를 불러오지 못했습니다. 파일명과 경로를 확인해 주세요.';
+        console.error(error);
+      }
+    }
+
+    renderPDF();
+  </script>
+</body>
+</html>
