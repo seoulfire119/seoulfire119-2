@@ -422,11 +422,11 @@
             box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
         }
         .chk-cat-card.cat-featured {
-            border: 2px solid #60a5fa;
-            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+            border: 2px solid #fb923c;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffffff 100%);
         }
         .chk-cat-card.cat-featured:hover {
-            border-color: #2563eb;
+            border-color: #ea580c;
         }
         .chk-cat-card.cat-mayor {
             border: 1.5px solid #99f6e4;
@@ -450,7 +450,7 @@
             flex-shrink: 0;
         }
         .chk-cat-badge-rescue { background: #dbeafe; color: #2563eb; }
-        .chk-cat-badge-common { background: #1d4ed8; color: #ffffff; font-size: 13px; }
+        .chk-cat-badge-common { background: #ea580c; color: #ffffff; font-size: 13px; }
         .chk-cat-badge-mayor { background: #ccfbf1; color: #0f766e; }
 
         .chk-cat-title {
@@ -573,7 +573,7 @@
             flex-shrink: 0;
         }
         .chk-detail-no-circle-rescue { background: #2563eb; }
-        .chk-detail-no-circle-common { background: #1d4ed8; font-size: 14px; }
+        .chk-detail-no-circle-common { background: #ea580c; font-size: 14px; }
         .chk-detail-no-circle-mayor { background: #0d9488; font-size: 16px; }
 
         .chk-type-tag {
@@ -588,7 +588,7 @@
         }
         .chk-type-tag-fire { background: #fee2e2; color: #dc2626; }
         .chk-type-tag-rescue { background: #dbeafe; color: #2563eb; }
-        .chk-type-tag-common { background: #dbeafe; color: #1d4ed8; }
+        .chk-type-tag-common { background: #ffedd5; color: #c2410c; }
         .chk-type-tag-mayor { background: #ccfbf1; color: #0f766e; }
 
         .chk-detail-title-text {
@@ -648,7 +648,7 @@
             background: linear-gradient(135deg, #0f766e 0%, #115e59 100%);
         }
         .step-divider.theme-chief {
-            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            background: linear-gradient(135deg, #c2410c 0%, #ea580c 100%);
         }
         .step-divider-title {
             font-size: 15.5px;
@@ -1144,9 +1144,6 @@
                     <div class="hero-icon-wrap">📋</div>
                     <div class="hero-text-group">
                         <div class="hero-title">재난유형별 상황관리 체크리스트</div>
-                        <div class="hero-meta-row">
-                            <span class="hero-pill" id="homeOriginalProgress">체크 0건</span>
-                        </div>
                     </div>
                 </div>
                 <div class="hero-arrow">›</div>
@@ -1158,23 +1155,17 @@
                     <div class="hero-icon-wrap">🛡️</div>
                     <div class="hero-text-group">
                         <div class="hero-title">본부장님의 재난현장 체크리스트</div>
-                        <div class="hero-meta-row">
-                            <span class="hero-pill" id="homeChiefProgress">체크 0건</span>
-                        </div>
                     </div>
                 </div>
                 <div class="hero-arrow">›</div>
             </button>
 
-            <!-- 3. 시장님의 재난현장 체크리스트 -->
+            <!-- 3. 서울시장님의 재난현장 체크리스트 -->
             <button id="openMayorBtn" type="button" class="hero-big-btn hero-btn-mayor">
                 <div class="hero-left">
                     <div class="hero-icon-wrap">🏛️</div>
                     <div class="hero-text-group">
-                        <div class="hero-title">시장님의 재난현장 체크리스트</div>
-                        <div class="hero-meta-row">
-                            <span class="hero-pill" id="homeMayorProgress">체크 0건</span>
-                        </div>
+                        <div class="hero-title">서울시장님의 재난현장 체크리스트</div>
                     </div>
                 </div>
                 <div class="hero-arrow">›</div>
@@ -1752,7 +1743,7 @@
         };
 
         // =========================================================================
-        // 3. 시장님의 재난현장 체크리스트 데이터 (PDF 6~9페이지 원문 그대로)
+        // 3. 서울시장님의 재난현장 체크리스트 데이터 (PDF 6~9페이지 원문 그대로)
         // =========================================================================
         const MAYOR_SECTIONS = [
             {
@@ -2167,21 +2158,7 @@
             return { done, total: items.length };
         }
 
-        function updateHomeCounters() {
-            let origDone = 0;
-            ORIGINAL_DATA.fire.forEach(c => origDone += countChecked(getCheckIdsForSimpleCat('orig', 'fire', c)).done);
-            ORIGINAL_DATA.rescue.forEach(c => origDone += countChecked(getCheckIdsForSimpleCat('orig', 'rescue', c)).done);
-            document.getElementById('homeOriginalProgress').textContent = `체크 ${origDone}건`;
-
-            let chiefDone = countChecked(getCheckIdsForBlocks(CHIEF_DATA.common.blocks)).done;
-            CHIEF_DATA.fire.forEach(c => chiefDone += countChecked(getCheckIdsForSimpleCat('chief', 'fire', c)).done);
-            CHIEF_DATA.rescue.forEach(c => chiefDone += countChecked(getCheckIdsForSimpleCat('chief', 'rescue', c)).done);
-            document.getElementById('homeChiefProgress').textContent = `체크 ${chiefDone}건`;
-
-            let mayorDone = 0;
-            MAYOR_SECTIONS.forEach(s => mayorDone += countChecked(getCheckIdsForBlocks(s.blocks)).done);
-            document.getElementById('homeMayorProgress').textContent = `체크 ${mayorDone}건`;
-        }
+        function updateHomeCounters() {}
 
         // =========================================================================
         // DOM 요소 참조
@@ -2268,7 +2245,7 @@
             } else if (mode === 'mayor') {
                 chkListIconBox.classList.add('icon-theme-mayor');
                 chkListIconBox.textContent = '🏛️';
-                chkListTitle.textContent = '시장님의 재난현장 체크리스트';
+                chkListTitle.textContent = '서울시장님의 재난현장 체크리스트';
                 }
 
             chkCategoryView.innerHTML = '';
@@ -2317,10 +2294,6 @@
             } else if (mode === 'chief') {
                 const matchCommon = !q || CHIEF_DATA.common.category.toLowerCase().includes(q) || '공통 출동 건의 현장 점검 피해상황분석 시민불편해소 시민보호'.includes(q);
                 if (matchCommon) {
-                    const secC = document.createElement('div');
-                    secC.className = 'chk-section-label chk-section-label-common';
-                    secC.textContent = '⭐ 공 통 | 출동 건의 및 현장 점검';
-                    chkCategoryView.appendChild(secC);
                     const prog = countChecked(getCheckIdsForBlocks(CHIEF_DATA.common.blocks));
                     chkCategoryView.appendChild(buildCatCard({
                         badgeText: '공통',
