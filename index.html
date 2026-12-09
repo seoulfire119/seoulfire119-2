@@ -68,13 +68,18 @@
             flex-shrink: 0;
         }
         .brand-title {
-            font-size: 17.5px;
+            font-size: 18.5px;
             font-weight: 900;
             color: #ffffff;
             letter-spacing: -0.02em;
+            line-height: 1.25;
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: 5px;
+            row-gap: 1px;
+        }
+        .brand-title-part {
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
         .hdr-btns {
             display: flex;
@@ -88,7 +93,7 @@
             border: 2.5px solid #ffffff;
             padding: 6px 12px;
             border-radius: 8px;
-            font-size: 12.5px;
+            font-size: 13.5px;
             cursor: pointer;
             font-weight: 800;
             display: inline-flex;
@@ -171,7 +176,7 @@
             min-width: 0;
         }
         .hero-title {
-            font-size: clamp(19px, 4.4vw, 24px);
+            font-size: clamp(21px, 4.8vw, 26px);
             font-weight: 900;
             color: #ffffff;
             letter-spacing: -0.03em;
@@ -186,9 +191,9 @@
         .hero-pill {
             display: inline-flex;
             align-items: center;
-            font-size: 11.5px;
+            font-size: 12.5px;
             font-weight: 800;
-            padding: 2.5px 9px;
+            padding: 3px 10px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.2);
             color: #ffffff;
@@ -279,7 +284,7 @@
         .icon-theme-mayor { background: #0d9488; box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25); }
 
         .chk-list-header-title {
-            font-size: 17.5px;
+            font-size: 19px;
             font-weight: 900;
             color: #0f172a;
             line-height: 1.25;
@@ -292,7 +297,7 @@
             border: 2px solid #818cf8;
             border-radius: 9px;
             padding: 7px 13px;
-            font-size: 12.5px;
+            font-size: 13.5px;
             font-weight: 900;
             cursor: pointer;
             display: inline-flex;
@@ -314,7 +319,7 @@
         }
 
         .chk-section-label {
-            font-size: 14.5px;
+            font-size: 16px;
             font-weight: 900;
             margin: 14px 0 8px 0;
             display: flex;
@@ -370,7 +375,7 @@
             min-width: 0;
         }
         .chief-acc-title {
-            font-size: 15px;
+            font-size: 16.5px;
             font-weight: 900;
         }
         .chief-acc-btn.acc-fire .chief-acc-title { color: #dc2626; }
@@ -449,22 +454,22 @@
         .chk-cat-badge-mayor { background: #ccfbf1; color: #0f766e; }
 
         .chk-cat-title {
-            font-size: 15px;
+            font-size: 16.5px;
             font-weight: 800;
             color: #0f172a;
             line-height: 1.3;
         }
         .chk-cat-sub {
-            font-size: 12.5px;
+            font-size: 13.5px;
             color: #64748b;
             font-weight: 500;
             margin-top: 2px;
             line-height: 1.35;
         }
         .chk-cat-progress {
-            font-size: 11.5px;
+            font-size: 12.5px;
             font-weight: 800;
-            padding: 3px 8px;
+            padding: 3px 9px;
             border-radius: 999px;
             background: #f1f5f9;
             color: #475569;
@@ -495,7 +500,7 @@
             border: 2px solid #a5b4fc;
             border-radius: 9px;
             padding: 8px 14px;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 900;
             cursor: pointer;
             display: inline-flex;
@@ -517,7 +522,7 @@
             border: 2px solid #a5b4fc;
             border-radius: 9px;
             padding: 8px 14px;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 900;
             cursor: pointer;
             box-shadow: 0 2px 8px rgba(79, 70, 229, 0.38);
@@ -572,9 +577,9 @@
         .chk-detail-no-circle-mayor { background: #0d9488; font-size: 16px; }
 
         .chk-type-tag {
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 800;
-            padding: 2.5px 8px;
+            padding: 3px 9px;
             border-radius: 20px;
             display: inline-flex;
             align-items: center;
@@ -594,7 +599,7 @@
             line-height: 1.25;
         }
         .chk-detail-sub-text {
-            font-size: 12.5px;
+            font-size: 13.5px;
             color: #64748b;
             font-weight: 600;
             margin-top: 3px;
@@ -604,9 +609,9 @@
             border: 1.5px solid #cbd5e1;
             background: #ffffff;
             color: #334155;
-            font-size: 12.5px;
+            font-size: 13.5px;
             font-weight: 800;
-            padding: 5px 10px;
+            padding: 5px 11px;
             border-radius: 16px;
             white-space: nowrap;
             flex-shrink: 0;
@@ -646,12 +651,12 @@
             background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
         }
         .step-divider-title {
-            font-size: 14px;
+            font-size: 15.5px;
             font-weight: 900;
             letter-spacing: -0.015em;
         }
         .step-divider-sub {
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             color: rgba(255, 255, 255, 0.88);
         }
@@ -702,24 +707,24 @@
             gap: 8px;
         }
         .chk-card-title {
-            font-size: 14.5px;
+            font-size: 16px;
             font-weight: 900;
             color: #0f172a;
-            line-height: 1.4;
+            line-height: 1.45;
         }
         .chk-title-suffix {
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             color: #475569;
-            margin-left: 4px;
+            margin-left: 5px;
         }
         .chk-item-card.is-checked .chk-title-suffix {
             color: #15803d;
         }
         .chk-status-pill {
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 800;
-            padding: 2.5px 7.5px;
+            padding: 3px 8px;
             border-radius: 6px;
             flex-shrink: 0;
             background: #fff7ed;
@@ -727,10 +732,10 @@
             border: 1px solid #ffedd5;
         }
         .chk-card-desc {
-            font-size: 13.5px;
+            font-size: 14.5px;
             color: #334155;
             font-weight: 600;
-            margin-top: 4px;
+            margin-top: 5px;
             line-height: 1.5;
         }
         .chk-card-sub-list {
@@ -742,10 +747,10 @@
             gap: 4px;
         }
         .chk-card-sub-item {
-            font-size: 12.5px;
+            font-size: 13.5px;
             color: #475569;
             font-weight: 600;
-            line-height: 1.45;
+            line-height: 1.5;
         }
 
         .chk-item-card.is-checked {
@@ -782,13 +787,13 @@
             gap: 6px;
         }
         .info-box-line {
-            font-size: 13.5px;
+            font-size: 15px;
             font-weight: 700;
             color: #1e293b;
             line-height: 1.5;
         }
         .info-box-sub {
-            font-size: 12.5px;
+            font-size: 13.5px;
             font-weight: 600;
             color: #475569;
             padding-left: 10px;
@@ -801,7 +806,7 @@
             border-radius: 12px;
             padding: 10px 13px;
             margin: 0 14px 10px 14px;
-            font-size: 12.5px;
+            font-size: 13.5px;
             font-weight: 700;
             color: #92400e;
             line-height: 1.5;
@@ -813,7 +818,7 @@
             border-radius: 13px;
             padding: 12px 14px;
             margin: 0 14px 10px 14px;
-            font-size: 14px;
+            font-size: 15.5px;
             font-weight: 900;
             color: #9a3412;
             text-align: center;
@@ -826,7 +831,7 @@
             border-radius: 12px;
             padding: 10px 13px;
             margin: 0 14px 10px 14px;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 800;
             color: #1e40af;
             text-align: center;
@@ -844,16 +849,16 @@
             gap: 9px;
         }
         .multi-chk-title {
-            font-size: 14px;
+            font-size: 15.5px;
             font-weight: 900;
             color: #0f172a;
-            line-height: 1.4;
+            line-height: 1.45;
         }
         .multi-chk-sub {
-            font-size: 12.5px;
+            font-size: 13.5px;
             font-weight: 600;
             color: #475569;
-            line-height: 1.45;
+            line-height: 1.5;
         }
         .inline-chk-grid {
             display: flex;
@@ -869,7 +874,7 @@
             border: 1.5px solid #fca5a5;
             background: #fffafa;
             color: #1e293b;
-            font-size: 13px;
+            font-size: 14.5px;
             font-weight: 800;
             cursor: pointer;
             transition: all 0.15s ease;
@@ -930,7 +935,7 @@
             border-radius: 10px;
         }
         .matrix-label {
-            font-size: 13px;
+            font-size: 14.5px;
             font-weight: 900;
             color: #0f766e;
         }
@@ -961,7 +966,7 @@
             gap: 6px;
         }
         .disaster-group-label {
-            font-size: 12.5px;
+            font-size: 13.5px;
             font-weight: 900;
             color: #0f172a;
         }
@@ -971,9 +976,9 @@
             gap: 5px;
         }
         .disaster-pill {
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
-            padding: 4px 9px;
+            padding: 4px 10px;
             border-radius: 8px;
             background: #ffffff;
             border: 1px solid #cbd5e1;
@@ -1006,7 +1011,7 @@
             border: 1.5px solid #cbd5e1;
             background: #ffffff;
             color: #475569;
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 800;
             cursor: pointer;
             white-space: nowrap;
@@ -1124,7 +1129,7 @@
         <header class="app-header">
             <div class="brand">
                 <span class="badge">CHECKLIST</span>
-                <span class="brand-title">본부 현장대응단 체크리스트</span>
+                <span class="brand-title"><span class="brand-title-part">본부 현장대응단</span><span class="brand-title-part">체크리스트</span></span>
             </div>
             <div class="hdr-btns">
                 <button id="resetAllOpenBtn" type="button" class="header-btn">🔄 전체 초기화</button>
@@ -2364,7 +2369,7 @@
                             listWrap.appendChild(buildCatCard({
                                 badgeText: String(cat.no).padStart(2, '0'),
                                 badgeClass: 'chk-cat-badge',
-                                title: `[ ${cat.code} ] ${cat.category}`,
+                                title: cat.category,
                                 sub: cat.subCategory,
                                 prog,
                                 onClick: () => openChiefSimpleDetail('fire', cat)
@@ -2410,7 +2415,7 @@
                             listWrap.appendChild(buildCatCard({
                                 badgeText: String(cat.no).padStart(2, '0'),
                                 badgeClass: 'chk-cat-badge chk-cat-badge-rescue',
-                                title: `[ ${cat.code} ] ${cat.category}`,
+                                title: cat.category,
                                 sub: cat.subCategory,
                                 prog,
                                 onClick: () => openChiefSimpleDetail('rescue', cat)
@@ -2829,7 +2834,7 @@
             detailNoCircle.className = `chk-detail-no-circle ${isRescue ? 'chk-detail-no-circle-rescue' : ''}`;
             detailNoCircle.textContent = String(cat.no).padStart(2, '0');
             detailTypeTag.className = `chk-type-tag ${isRescue ? 'chk-type-tag-rescue' : 'chk-type-tag-fire'}`;
-            detailTypeTag.textContent = isRescue ? `🚨 ${cat.code}` : `🔥 ${cat.code}`;
+            detailTypeTag.textContent = isRescue ? '🚨 구조' : '🔥 화재';
             detailCatTitle.textContent = cat.category;
             detailCatSub.textContent = cat.subCategory || '본부장님의 재난현장 체크리스트';
 
