@@ -233,6 +233,185 @@
             box-shadow: 0 10px 24px -6px rgba(13, 148, 136, 0.42);
             border: 2px solid #2dd4bf;
         }
+        .hero-btn-response {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            box-shadow: 0 10px 24px -6px rgba(217, 119, 6, 0.42);
+            border: 2px solid #fbbf24;
+        }
+        .icon-theme-response {
+            background: #d97706;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.28);
+        }
+
+        /* 대응단계 발령기준 1장짜리 표 모달 */
+        .modal-rc-content {
+            background: #ffffff;
+            width: min(820px, 98vw);
+            height: 92vh;
+            max-height: 92vh;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 35px -5px rgba(0, 0, 0, 0.35);
+            border: 1px solid #cbd5e1;
+        }
+        .rc-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .rc-zoom-btn {
+            background: #f1f5f9;
+            color: #0f172a;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 6px 9px;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+            line-height: 1;
+            transition: background 0.15s;
+        }
+        .rc-zoom-btn:hover {
+            background: #e2e8f0;
+        }
+        .rc-zoom-btn:active {
+            transform: scale(0.95);
+        }
+        .rc-sheet-scroll {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 12px 12px 18px 12px;
+            background: #f8fafc;
+            min-height: 0;
+        }
+        .rc-sheet-paper {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 12px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+            --rc-font-scale: 1;
+        }
+        .rc-sheet-title {
+            text-align: center;
+            font-size: calc(16px * var(--rc-font-scale));
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 10px;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+        }
+        .rc-official-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            border: 1.5px solid #1e293b;
+            background: #ffffff;
+        }
+        .rc-official-table th,
+        .rc-official-table td {
+            border: 1px solid #334155;
+            padding: 8px 6px;
+            vertical-align: middle;
+            line-height: 1.42;
+            color: #0f172a;
+            overflow-wrap: break-word;
+            word-break: keep-all;
+        }
+        .rc-official-table thead th {
+            background: #f1f5f9;
+            font-size: calc(12.5px * var(--rc-font-scale));
+            font-weight: 900;
+            text-align: center;
+            padding: 8px 4px;
+            border-bottom: 1.5px solid #1e293b;
+        }
+        .rc-col-stage { width: 13%; }
+        .rc-col-damage { width: 37%; }
+        .rc-col-time { width: 14%; }
+        .rc-col-etc { width: 36%; }
+
+        .rc-cell-stage {
+            text-align: center;
+            font-size: calc(12.5px * var(--rc-font-scale));
+            font-weight: 900;
+            line-height: 1.3;
+        }
+        .rc-cell-stage.s1 { background: #fef9c3; color: #854d0e; }
+        .rc-cell-stage.s2 { background: #ffedd5; color: #9a3412; }
+        .rc-cell-stage.s3 { background: #fee2e2; color: #991b1b; }
+
+        .rc-cell-time {
+            text-align: center;
+            font-size: calc(12px * var(--rc-font-scale));
+            font-weight: 800;
+            line-height: 1.35;
+            background: #ffffff;
+        }
+        .rc-cell-list {
+            vertical-align: middle;
+            text-align: left;
+            font-size: calc(12px * var(--rc-font-scale));
+            font-weight: 600;
+        }
+        .rc-ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .rc-li {
+            position: relative;
+            padding-left: 13px;
+        }
+        .rc-li::before {
+            content: "○";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 0.9em;
+            color: #334155;
+        }
+        .rc-cell-remarks {
+            text-align: left;
+            vertical-align: top;
+            padding: 9px 10px !important;
+            background: #fcfcfd;
+            border-top: 1.5px solid #1e293b !important;
+        }
+        .rc-remarks-heading {
+            font-size: calc(12px * var(--rc-font-scale));
+            font-weight: 900;
+            color: #0f172a;
+            margin-bottom: 5px;
+        }
+        .rc-remarks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .rc-remark-line {
+            font-size: calc(11.5px * var(--rc-font-scale));
+            font-weight: 600;
+            color: #1e293b;
+            line-height: 1.45;
+            padding-left: 15px;
+            position: relative;
+        }
+        .rc-remark-line .rc-rnum {
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 800;
+        }
+        .rc-remark-line.is-red {
+            color: #dc2626;
+            font-weight: 800;
+        }
 
         /* 모달 공통 */
         .modal {
@@ -1111,9 +1290,63 @@
         }
 
         @media (max-width: 520px) {
+            main.home-launcher {
+                padding: 16px 14px 24px 14px;
+                gap: 13px;
+            }
             .hero-big-btn {
-                min-height: 88px;
-                padding: 18px 16px;
+                min-height: 82px;
+                padding: 16px 16px;
+            }
+            .modal-rc-content {
+                width: 99vw;
+                height: 95vh;
+                max-height: 95vh;
+                border-radius: 14px;
+            }
+            .rc-sheet-scroll {
+                padding: 8px 6px 14px 6px;
+            }
+            .rc-sheet-paper {
+                padding: 10px 6px;
+                border-radius: 8px;
+            }
+            .rc-sheet-title {
+                font-size: calc(13.5px * var(--rc-font-scale));
+                margin-bottom: 8px;
+            }
+            .rc-official-table thead th {
+                font-size: calc(10.5px * var(--rc-font-scale));
+                padding: 6px 2px;
+            }
+            .rc-official-table td {
+                padding: 5px 4px;
+                line-height: 1.34;
+            }
+            .rc-cell-stage {
+                font-size: calc(10.5px * var(--rc-font-scale));
+                padding: 5px 2px !important;
+            }
+            .rc-cell-time {
+                font-size: calc(10px * var(--rc-font-scale));
+                padding: 5px 2px !important;
+            }
+            .rc-cell-list {
+                font-size: calc(10px * var(--rc-font-scale));
+            }
+            .rc-li {
+                padding-left: 10px;
+            }
+            .rc-cell-remarks {
+                padding: 7px 7px !important;
+            }
+            .rc-remarks-heading {
+                font-size: calc(10.5px * var(--rc-font-scale));
+            }
+            .rc-remark-line {
+                font-size: calc(10px * var(--rc-font-scale));
+                padding-left: 13px;
+                line-height: 1.38;
             }
             .hero-icon-wrap {
                 width: 52px;
@@ -1183,6 +1416,17 @@
                 </div>
                 <div class="hero-arrow">›</div>
             </button>
+
+            <!-- 4. 대응단계 발령기준 -->
+            <button id="openResponseCriteriaBtn" type="button" class="hero-big-btn hero-btn-response">
+                <div class="hero-left">
+                    <div class="hero-icon-wrap">🚨</div>
+                    <div class="hero-text-group">
+                        <div class="hero-title">대응단계 발령기준</div>
+                    </div>
+                </div>
+                <div class="hero-arrow">›</div>
+            </button>
         </main>
     </div>
 
@@ -1230,6 +1474,119 @@
                     <div id="detailProgressBadge" class="chk-progress-badge">0/0 완료</div>
                 </div>
                 <div id="detailCardsContainer" class="chk-cards-scroll"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 대응단계 발령기준 모달 (첨부파일 1장짜리 표 원형) -->
+    <div id="responseCriteriaModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rcModalTitle">
+        <div class="modal-rc-content">
+            <div class="chk-list-header">
+                <div class="chk-list-header-left">
+                    <div class="chk-list-icon-box icon-theme-response">🚨</div>
+                    <div style="min-width: 0;">
+                        <div id="rcModalTitle" class="chk-list-header-title">대응단계 발령기준</div>
+                    </div>
+                </div>
+                <div class="rc-header-actions">
+                    <button id="rcZoomOutBtn" type="button" class="rc-zoom-btn" aria-label="글자 작게">가-</button>
+                    <button id="rcZoomInBtn" type="button" class="rc-zoom-btn" aria-label="글자 크게">가+</button>
+                    <button id="rcModalBackHomeBtn" type="button" class="chk-list-back-btn">← 뒤로가기</button>
+                </div>
+            </div>
+
+            <div id="rcSheetScroll" class="rc-sheet-scroll">
+                <div id="rcSheetPaper" class="rc-sheet-paper">
+                    <div class="rc-sheet-title">재난현장 비상발령(대응단계) 기준(제6조 제2항 관련)</div>
+                    <table class="rc-official-table">
+                        <colgroup>
+                            <col class="rc-col-stage">
+                            <col class="rc-col-damage">
+                            <col class="rc-col-time">
+                            <col class="rc-col-etc">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>단계별</th>
+                                <th>예상피해</th>
+                                <th>현장활동<br>소요시간</th>
+                                <th>기타조건</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="rc-cell-stage s1">대응<br>1단계</td>
+                                <td class="rc-cell-list">
+                                    <ul class="rc-ul">
+                                        <li class="rc-li">인명피해 10명 미만</li>
+                                        <li class="rc-li">이재민 10명 미만</li>
+                                        <li class="rc-li">재산피해 5억 미만</li>
+                                        <li class="rc-li">대형화재(인근건물로 연소 우려없고, 인명피해 없는 상황)</li>
+                                    </ul>
+                                </td>
+                                <td class="rc-cell-time">3시간<br>~8시간</td>
+                                <td class="rc-cell-list">
+                                    <ul class="rc-ul">
+                                        <li class="rc-li">공공시설물 등에서 발생한 사고로 인명피해 발생시(단순 화재·구조·구급 등 30분 이내 종료 사항은 제외)</li>
+                                        <li class="rc-li">특수재난, 사회여론이 집중되는 대상 및 재난유형</li>
+                                        <li class="rc-li">다중이용장소 재난(단, 30분 이내 종료사항은 제외)</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="rc-cell-stage s2">대응<br>2단계</td>
+                                <td class="rc-cell-list">
+                                    <ul class="rc-ul">
+                                        <li class="rc-li">인명피해 10~20명</li>
+                                        <li class="rc-li">이재민 10~50명</li>
+                                        <li class="rc-li">재산피해 5억~10억</li>
+                                        <li class="rc-li">인명대피 100명 이상</li>
+                                        <li class="rc-li">대형화재(기상상황 감안 인근 건물 연소 우려가 높은 상황)</li>
+                                    </ul>
+                                </td>
+                                <td class="rc-cell-time">8시간<br>~24시간</td>
+                                <td class="rc-cell-list">
+                                    <ul class="rc-ul">
+                                        <li class="rc-li">공공시설물 등에서 발생한 사고로 5명이상 인명피해 발생시</li>
+                                        <li class="rc-li">특수재난, 사회여론이 집중되는 대상으로 10명이상 인명피해시</li>
+                                        <li class="rc-li">다중이용장소 재난으로 10명 이상 인명피해 발생시</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="rc-cell-stage s3">대응<br>3단계</td>
+                                <td class="rc-cell-list">
+                                    <ul class="rc-ul">
+                                        <li class="rc-li">인명피해 20명 이상</li>
+                                        <li class="rc-li">이재민 50명 이상</li>
+                                        <li class="rc-li">재산피해 10억 이상</li>
+                                        <li class="rc-li">인명대피 200명 이상</li>
+                                        <li class="rc-li">인근 건물로 연소 확대되고 다수의 인명 피해가 발생한 화재</li>
+                                    </ul>
+                                </td>
+                                <td class="rc-cell-time">24시간<br>이상</td>
+                                <td class="rc-cell-list">
+                                    <ul class="rc-ul">
+                                        <li class="rc-li">공공시설물 등에서 발생한 사고로 인명피해 20명이상 발생</li>
+                                        <li class="rc-li">특수재난, 사회여론이 집중되는 대상 및 재난으로 20명 이상의 인명피해 발생시</li>
+                                        <li class="rc-li">다중이용장소의 재난으로 20명 이상의 인명피해 발생</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="4" class="rc-cell-remarks">
+                                    <div class="rc-remarks-heading">※ 비고</div>
+                                    <div class="rc-remarks-list">
+                                        <div class="rc-remark-line"><span class="rc-rnum">1.</span>『공공시설물 등』이란, 서울특별시 소유 시설물·청사, 공용물, 공공용물, 관공서, 수업중인 학교, 유치원등 교육시설, 기타 이와 유사한 시설물 및 건축물을 말함</div>
+                                        <div class="rc-remark-line"><span class="rc-rnum">2.</span>『특수재난』이란, 테러·화생방·항공기·철도·초고층 등의 재난과 현장대응이 일반적 수준을 넘어 고도의 기술과 전문성이 요구되는 재난을 말함</div>
+                                        <div class="rc-remark-line is-red"><span class="rc-rnum">3.</span>각 단계별 기준 중 2개 이상의 조건에 해당될 경우 비상발령 원칙이나 3개 이상에 해당될 경우에는 반드시 비상발령 해야 함</div>
+                                        <div class="rc-remark-line"><span class="rc-rnum">4.</span>위 기준에도 불구하고 해당조건을 갖추지 못하였으나 사회적 물의, 여론의 집중 조명 등이 예상 될 때에는 긴급구조지휘대장(소방서장)은 비상발령을 할 수 있음</div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -2906,8 +3263,52 @@
             showToast('🔄 모든 체크리스트가 초기화되었습니다.');
         });
 
+        // =========================================================================
+        // 4. 대응단계 발령기준 1장짜리 표 모달 제어
+        // =========================================================================
+        const responseCriteriaModal = document.getElementById('responseCriteriaModal');
+        const rcSheetScroll = document.getElementById('rcSheetScroll');
+        const rcSheetPaper = document.getElementById('rcSheetPaper');
+        let rcFontScale = 1;
+
+        function applyRcZoom() {
+            rcSheetPaper.style.setProperty('--rc-font-scale', rcFontScale.toFixed(2));
+        }
+
+        function openResponseCriteriaModal() {
+            rcFontScale = 1;
+            applyRcZoom();
+            responseCriteriaModal.classList.remove('hidden');
+            rcSheetScroll.scrollTop = 0;
+            try {
+                history.pushState({ modal: 'responseCriteria' }, '');
+            } catch (e) {}
+        }
+
+        function closeResponseCriteriaModal() {
+            responseCriteriaModal.classList.add('hidden');
+        }
+
+        document.getElementById('openResponseCriteriaBtn').addEventListener('click', openResponseCriteriaModal);
+        document.getElementById('rcModalBackHomeBtn').addEventListener('click', closeResponseCriteriaModal);
+        responseCriteriaModal.addEventListener('click', (e) => {
+            if (e.target === responseCriteriaModal) closeResponseCriteriaModal();
+        });
+        document.getElementById('rcZoomInBtn').addEventListener('click', () => {
+            rcFontScale = Math.min(1.4, rcFontScale + 0.1);
+            applyRcZoom();
+        });
+        document.getElementById('rcZoomOutBtn').addEventListener('click', () => {
+            rcFontScale = Math.max(0.8, rcFontScale - 0.1);
+            applyRcZoom();
+        });
+
         // 브라우저 뒤로가기 지원
         window.addEventListener('popstate', () => {
+            if (!responseCriteriaModal.classList.contains('hidden')) {
+                closeResponseCriteriaModal();
+                return;
+            }
             if (!checklistModal.classList.contains('hidden')) {
                 if (state.currentView === 'detail') showListStep();
                 else closeModal();
