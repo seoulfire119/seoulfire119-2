@@ -1575,15 +1575,30 @@
         document.body.style.overflow = 'hidden';
         setTimeout(function() { if (input) input.focus(); }, 50);
 
+        function tryUnlock(val) {
+            if (sha256Hex(AUTH_SALT + val) === AUTH_TARGET_HASH) {
+                try { sessionStorage.setItem(AUTH_SESSION_KEY, '1'); } catch (e) {}
+                if (errorEl) errorEl.textContent = '';
+                unlockApp();
+                return true;
+            }
+            return false;
+        }
+
+        if (input) {
+            input.addEventListener('input', function() {
+                const val = (input.value || '').trim();
+                if (!val) return;
+                if (errorEl && errorEl.textContent) errorEl.textContent = '';
+                tryUnlock(val);
+            });
+        }
+
         if (form) {
             form.addEventListener('submit', function(ev) {
                 ev.preventDefault();
                 const val = (input ? input.value : '').trim();
-                if (sha256Hex(AUTH_SALT + val) === AUTH_TARGET_HASH) {
-                    try { sessionStorage.setItem(AUTH_SESSION_KEY, '1'); } catch (e) {}
-                    if (errorEl) errorEl.textContent = '';
-                    unlockApp();
-                } else {
+                if (!tryUnlock(val)) {
                     if (errorEl) errorEl.textContent = '비밀번호가 일치하지 않습니다.';
                     if (input) { input.value = ''; input.focus(); }
                 }
