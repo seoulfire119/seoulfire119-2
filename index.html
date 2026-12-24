@@ -100,23 +100,29 @@
             flex-shrink: 0;
         }
         .header-btn {
-            background: #1e293b;
-            color: #ffffff;
-            border: 2.5px solid #ffffff;
-            padding: 6px 12px;
-            border-radius: 8px;
+            height: 36px;
+            padding: 0 14px;
+            background: #ffffff;
+            color: #0f172a;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
             font-size: 13.5px;
             cursor: pointer;
             font-weight: 800;
+            letter-spacing: -0.02em;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            justify-content: center;
+            gap: 5px;
             white-space: nowrap;
-            box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
-            transition: background 0.15s, transform 0.1s;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+            transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
         }
         .header-btn:hover {
-            background: #334155;
+            background: #e2e8f0;
+            border-color: #94a3b8;
+            color: #0f172a;
+            transform: translateY(-1px);
         }
         .header-btn:active {
             transform: scale(0.96);
